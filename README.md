@@ -18,8 +18,26 @@ Produzimos um vídeo demonstrativo detalhando o funcionamento prático da aplica
 > `link_aqui`
 
 ## 🧠 Funcionamento do Grafo no Gerenciador de Livros
+Com base no cenário (**imagem 1**), temos um grafo bipartido composto por quatro usuários, quatro livros e sete arestas. Podemos representá-lo visualmente e demonstrar como a BFS gera as recomendações para Ana.
 
-Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.
+<img width="620" height="811" alt="representacao_completa" src="https://github.com/user-attachments/assets/2f3f48ce-d40c-46ea-b077-dc71809fda2e" />
+
+**Imagem 1** 
+
+### Execução visual da BFS para Ana
+Agora, vamos utilizar Ana como vértice de origem e executar a busca em largura até a profundidade 3.
+
+<img width="612" height="687" alt="caminho_bfs" src="https://github.com/user-attachments/assets/50de5ad7-2a7a-474f-8718-7824fe5ec133" />
+
+**Imagem 2**
+
+### Resultado das recomendações para Daniel
+Como Daniel é um vértice isolado, a BFS não consegue encontrar outros vértices a partir dele. Nesse caso, o sistema utiliza o grau dos vértices dos livros como critério de popularidade.
+
+<img width="625" height="360" alt="grau_recomendacao" src="https://github.com/user-attachments/assets/b6aae995-fc9f-4252-be3b-ac2b3d360860" />
+
+**Imagem 3**
+
 
 
 ## 📊 Complexidade
