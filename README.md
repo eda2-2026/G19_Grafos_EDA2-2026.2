@@ -1,34 +1,74 @@
-# Projeto OO — Sistema de Gerenciamento de Biblioteca
+## 💻 Sobre o Projeto
 
 Aplicação web em Python para cadastrar usuários e livros, controlar empréstimos e devoluções e trocar mensagens em tempo real. O projeto parte da estrutura BMVC e organiza o código em modelos, controladores, templates e arquivos estáticos, com persistência local em JSON.
 
-> **Contexto:** projeto acadêmico desenvolvido no terceiro semestre, utilizado como base para uma evolução na disciplina de Grafos. Os fluxos principais foram verificados com dados fictícios: cadastro, login, perfil, livros, empréstimos, devoluções e comunicação do chat. A proposta atual é execução local para estudo e apresentação.
+## 👥 Alunos Integrantes
 
-## Sumário
+*   **[Cauã Nicolas Pereira de Oliveira]** - *231026670*
+*   **[João Lucas Ramos dos Reis]** - *211061930*
 
-- [Funcionalidades](#funcionalidades)
-- [Tecnologias](#tecnologias)
-- [Arquitetura e orientação a objetos](#arquitetura-e-orientação-a-objetos)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Execução local](#execução-local)
-- [Como utilizar](#como-utilizar)
-- [Rotas HTTP](#rotas-http)
-- [Chat em tempo real](#chat-em-tempo-real)
-- [Persistência e regras de negócio](#persistência-e-regras-de-negócio)
-- [Docker](#docker)
-- [Problemas conhecidos](#problemas-conhecidos)
-- [Verificação manual](#verificação-manual)
-- [Publicação no GitHub](#publicação-no-github)
-- [Contribuições](#contribuições)
-- [Licença e créditos](#licença-e-créditos)
 
-## Interface
+## 🎥 Vídeo de Apresentação do Projeto
 
-A interface **Estante** usa HTML, CSS e JavaScript, integrada aos templates Bottle, sem etapa de build. Inclui menu compartilhado, painel com contadores reais, busca nas listagens, estados vazios e formulários com feedback. Empréstimos e devoluções usam seletores de livros e leitores, sem necessidade de copiar IDs.
+Produzimos um vídeo demonstrativo detalhando o funcionamento prático da aplicação dos grafos sobre o gerenciador de livros...
 
-O visual se adapta a telas pequenas; no celular, as linhas das tabelas viram cartões com rótulos. O chat mostra seu estado de conexão e utiliza o mesmo endereço do navegador para conectar à porta 5000.
+▶️ **[Clique aqui para assistir diretamente no YouTube](link_aqui)**
 
-Arquivos principais: `app/views/html/layout.tpl`, `app/static/css/app.css`, `app/static/js/app.js` e `app/static/js/chat.js`. As páginas de ajuda legadas do BMVC são mantidas separadamente.
+> 💡 *Nota: Caso o player acima não carregue ou o link não funcione, você também pode copiar e colar a seguinte URL no seu navegador:*  
+> `link_aqui`
+
+## 🧠 Grafos
+
+Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.
+
+
+## 📊 Complexidade
+
+| Operação | Complexidade |
+| :--- | :--- |
+| `exemplo1` | (O(log n))|
+
+---
+
+## 📁 Arquivos do Projeto
+
+| Arquivo | Função |
+| :--- | :--- |
+| `route.py` | Receber requisições, obter campos, definir respostas e iniciar os servidores |
+| `Application` | Coordenar autenticação, usuários, livros, empréstimos e renderização |
+| `DataRecord` | Carregar/salvar usuários e manter sessões em memória |
+| `BookDataRecord` | Carregar/salvar livros e empréstimos, validar cadastros e registrar devoluções |
+| `UserAccount` | Representar nome, e-mail e senha de um usuário |
+| `SuperAccount` | Especialização de usuário com permissões; não integrada ao fluxo da interface |
+| `websocket_server.py` | Gerenciar conexões, mensagens e eventos do chat |
+| `app/views/html/` | Definir as páginas da interface |
+
+## 🛠️ Tecnologias Utilizadas
+
+* **Python** (Linguagem utilizada para implementar a estrutura de dados e os algoritmos.)
+* **Streamlit** (Desenvolvimento da interface interativa e dos controles do simulador.)
+* **SVG (Scalable Vector Graphics)** (Representação gráfica da árvore, dos nós e das conexões entre eles.)
+
+## 🔧 Como Executar o Projeto
+## Simulador de Árvore Rubro-Negra — Front-end
+
+Interface inicial em Streamlit com visualização SVG demonstrativa.
+
+## Executar
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS/Linux
+source .venv/bin/activate
+
+pip install streamlit
+streamlit run app.py
+```
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
 ## Funcionalidades
 
@@ -60,72 +100,9 @@ Os testes locais foram executados com Python 3.9. As dependências diretas e o E
 
 As dependências externas importadas pelo backend são `bottle`, `eventlet` e `python-socketio`. A tela de gerenciamento carrega o cliente Socket.IO 4.5.4 via CDN, exigindo internet para esse recurso.
 
-## Arquitetura e orientação a objetos
-
-Fluxo principal: navegador → `route.py` → `Application` → classes de persistência → JSON. As respostas da interface utilizam templates Bottle. O servidor do chat é iniciado em uma thread separada pelo ponto de entrada.
-
-| Componente | Responsabilidade |
-| --- | --- |
-| `route.py` | Receber requisições, obter campos, definir respostas e iniciar os servidores |
-| `Application` | Coordenar autenticação, usuários, livros, empréstimos e renderização |
-| `DataRecord` | Carregar/salvar usuários e manter sessões em memória |
-| `BookDataRecord` | Carregar/salvar livros e empréstimos, validar cadastros e registrar devoluções |
-| `UserAccount` | Representar nome, e-mail e senha de um usuário |
-| `SuperAccount` | Especialização de usuário com permissões; não integrada ao fluxo da interface |
-| `websocket_server.py` | Gerenciar conexões, mensagens e eventos do chat |
-| `app/views/html/` | Definir as páginas da interface |
-
 O projeto demonstra composição em `Application`, que utiliza instâncias de `DataRecord` e `BookDataRecord`, encapsulamento por atributos com prefixo `__` e herança em `SuperAccount`. A separação MVC é parcial: classes de persistência também implementam regras de negócio e algumas rotas renderizam templates diretamente.
 
-## Estrutura do projeto
 
-```text
-Projeto_OO/
-├── README.md
-├── .gitignore
-├── Dockerfile
-├── .dockerignore
-├── requirements.txt
-├── tests/test_fluxos.py
-├── bmvc_setup.sh
-├── docker_install.sh
-├── route.py
-└── app/
-    ├── controllers/
-    │   ├── __init__.py
-    │   ├── application.py
-    │   ├── data_record.py
-    │   ├── books_data_record.py
-    │   ├── websocket_server.py
-    │   └── db/
-    │       ├── README
-    │       ├── user_accounts.json  # Local, ignorado pelo Git
-    │       ├── books.json          # Local, ignorado pelo Git
-    │       ├── loans.json          # Local, ignorado pelo Git
-    │       └── websocket.json      # Local, ignorado pelo Git
-    ├── models/
-    │   ├── __init__.py
-    │   └── user_account.py
-    ├── static/
-    │   ├── css/
-    │   ├── img/
-    │   └── js/
-    └── views/
-        └── html/
-            ├── portal.tpl
-            ├── register.tpl
-            ├── gerenciamento.tpl
-            ├── perfil.tpl
-            ├── cadastrar_livro.tpl
-            ├── ver_livros.tpl
-            ├── ver_usuarios.tpl
-            ├── emprestar_livro.tpl
-            ├── emprestimos.tpl
-            ├── devolucao.tpl
-            ├── historico_devolucoes.tpl
-            ├── helper.tpl
-            └── pagina.tpl
-```
 
 ## Execução local
 
@@ -275,110 +252,8 @@ Também é possível executar `bash bmvc_setup.sh`. As portas publicadas ficam r
 
 `docker_install.sh` é um script antigo para Ubuntu 20.04 e não é necessário para executar o projeto com Python.
 
-## Problemas conhecidos
 
-As correções desta revisão abrangem o template de login, cookie local, preservação da senha ao editar o perfil, consulta de nome da sessão, inicialização do chat, referências de CSS e configuração de entrada do Docker. A classe `SuperAccount` também recebeu correção no construtor.
 
-Limitações que permanecem no escopo acadêmico:
-
-- Senhas continuam em texto puro nos JSON; use dados fictícios. Os logs de senhas foram removidos.
-- Não há controle completo de acesso por perfil ou proteção CSRF; o chat utiliza o nome informado pelo cliente.
-- Persistência JSON e sessões em memória são voltadas a uma instância local, sem transações ou bloqueio de concorrência.
-- Títulos e autores ainda aceitam apenas letras e espaços; ISBN e data de devolução têm validação limitada.
-- Um `books.json` inválido impede o carregamento; faça backup e corrija o conteúdo para uma lista JSON válida.
-- O chat da interface depende do carregamento do cliente Socket.IO pela CDN e conecta à porta 5000 no mesmo host usado pelo navegador.
-
-### Diagnóstico rápido
-
-- **`ModuleNotFoundError`:** ative `.venv` e execute `python -m pip install -r requirements.txt`.
-- **Porta ocupada:** encerre uma instância anterior antes de iniciar outra.
-- **Chat desconectado:** verifique a saída do servidor, porta 5000, carregamento do CDN e console do navegador.
-
-### Testes automatizados
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Os testes usam uma cópia temporária com dados fictícios, sem alterar os JSON do projeto. Cobrem rotas e templates, login/logout, edição de perfil sem troca de senha, livros, empréstimo duplicado, devolução, recarga dos dados, exclusão de conta e eventos do chat. Não há pipeline de integração contínua configurado.
-
-Também foi realizada uma verificação local dos servidores em execução: acesso HTTP ao portal e entrega de uma mensagem entre dois clientes Socket.IO via WebSocket, com persistência do histórico. Essa verificação não substitui a conferência visual das telas no navegador.
-
-## Verificação manual
-
-Para conferir a experiência na interface, utilize dados fictícios:
-
-1. Cadastro com senhas diferentes e e-mail duplicado deve falhar.
-2. Login inválido deve retornar 401; login válido deve permitir abrir o gerenciamento.
-3. Livro com ano futuro ou título rejeitado pela regra deve falhar.
-4. Primeiro empréstimo deve funcionar; segundo empréstimo ativo do mesmo livro deve falhar.
-5. Devolução deve mover o registro dos ativos ao histórico; segunda devolução deve falhar.
-6. Duas sessões devem receber mensagens e atualizações de conectados.
-7. Reiniciar deve preservar dados JSON e encerrar sessões autenticadas.
-8. Logout e exclusão da conta devem impedir o uso da sessão removida.
-
-## Publicação no GitHub
-
-O `.gitignore` exclui ambientes virtuais, caches, arquivos `.env` e os JSON locais. Ele não remove arquivos já rastreados em um repositório anterior. Revise o conteúdo antes do commit.
-
-### 1. Criar o repositório remoto
-
-Na sua conta do GitHub, crie um repositório chamado, por exemplo, `Projeto_OO`, com a visibilidade desejada. Deixe desmarcada a criação de README, `.gitignore` e licença nessa etapa, para receber o histórico local sem um commit inicial concorrente.
-
-### 2. Preparar o histórico local
-
-Na raiz do projeto, substitua nome e e-mail:
-
-```bash
-git init
-git config user.name "Seu Nome"
-git config user.email "seu-email@example.com"
-git add .
-git status
-git diff --cached --stat
-```
-
-Confira se os JSON de dados não aparecem nos arquivos preparados para envio. Depois:
-
-```bash
-git commit -m "Adiciona sistema de biblioteca e documentação inicial"
-git branch -M main
-```
-
-### 3. Conectar e enviar
-
-Substitua `SEU_USUARIO` e o nome do repositório pelos seus:
-
-```bash
-git remote add origin https://github.com/SEU_USUARIO/Projeto_OO.git
-git remote -v
-git push -u origin main
-```
-
-Se já existir `origin`, confira seu endereço e use `git remote set-url origin NOVA_URL` somente se precisar corrigir o destino.
-
-Por HTTPS, use um gerenciador de credenciais ou um token de acesso pessoal quando solicitado. A senha da conta GitHub não é aceita para autenticação Git. Não coloque tokens no código nem na URL do remoto. Veja a [documentação de autenticação por HTTPS](https://docs.github.com/en/get-started/git-basics/about-remote-repositories#cloning-with-https-urls).
-
-Procedimento baseado no [guia oficial de publicação de código local](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
-
-### 4. Próximas alterações
-
-```bash
-git add .
-git diff --cached --stat
-git commit -m "Descreve a alteração realizada"
-git push
-```
-
-Publicar no GitHub compartilha o código. Para disponibilizar a aplicação funcionando na internet, também será necessário implantar o backend Python e o Socket.IO e resolver as pendências documentadas.
-
-## Contribuições
-
-Descreva o problema ou melhoria, desenvolva em uma branch e abra um pull request explicando as alterações e verificações realizadas. Use dados fictícios nos exemplos.
-
-Próxima etapa: definir e implementar a aplicação de grafos sobre esta base. Melhorias de segurança e arquitetura podem ser feitas conforme a necessidade do trabalho.
-
-## Licença e créditos
 
 Não há arquivo de licença no projeto. Os responsáveis devem definir uma licença antes de declarar permissões de uso e redistribuição.
 
