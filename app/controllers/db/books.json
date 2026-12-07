@@ -1,0 +1,34 @@
+[
+    {
+        "id": "dd2c37dc-28b6-43c3-9468-ca10050aabf5",
+        "title": "O Hobbit",
+        "author": "John Tolkien",
+        "publisher": "John Tolkien",
+        "year": "1937",
+        "isbn": "1973"
+    },
+    {
+        "id": "0a530647-3fe4-4137-8b09-2ba9e1ed83d6",
+        "title": "N\u00e1rnia",
+        "author": "Clive Lewis",
+        "publisher": "Clive Lewis",
+        "year": "1950",
+        "isbn": "1950"
+    },
+    {
+        "id": "e3bac211-fff9-4831-a450-f23915f82297",
+        "title": "Harry Potter",
+        "author": "Joanne Rowling",
+        "publisher": "Joanne Rowling",
+        "year": "1997",
+        "isbn": "1997"
+    },
+    {
+        "id": "c16b8945-0716-4f2e-8d5d-b194da8e1d1b",
+        "title": "Percy Jackson",
+        "author": "Rick Riordan",
+        "publisher": "Rick Riordan",
+        "year": "2005",
+        "isbn": "2005"
+    }
+]

@@ -14,3 +14,87 @@
 .eyebrow{text-transform:uppercase}.sidebar{overflow-y:auto}.auth-form .form-grid{margin-bottom:20px}.auth-form .form-grid .field{margin-bottom:0}
 @media(max-width:760px){.sidebar{overflow:visible}.panel>.toolbar>.field{flex:1 1 100%}.toolbar .search-input{font-size:1rem}.table-wrap{overflow:visible}.data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.data-table,.data-table tbody,.data-table tr,.data-table td{display:block;width:100%}.data-table tr{padding:14px 20px;border-top:1px solid #edf1ed}.data-table tbody tr:first-child{border-top:0}.data-table td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:6px 0;border:0;text-align:right;overflow-wrap:anywhere}.data-table td:before{content:attr(data-label);flex-shrink:0;font-size:.6875rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:left}.data-table td:first-child{display:block;text-align:left;padding-bottom:8px}.data-table td:first-child:before{display:none}.data-table td .help{display:block}}
 .auth-story .eyebrow{margin-bottom:14px}
+/* ==================================
+   SISTEMA DE RECOMENDAÇÃO
+================================== */
+
+.recommendation-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    padding: 26px;
+}
+
+.recommendation-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    transition: transform 0.2s,
+                box-shadow 0.2s;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px #173f3510;
+}
+
+.recommendation-cover {
+    width: 64px;
+    height: 84px;
+    display: grid;
+    place-items: center;
+    border-radius: 5px 9px 9px 5px;
+    border-left: 6px solid #a5c2ac;
+    background: #e4efe5;
+    color: #173f35;
+}
+
+.recommendation-cover svg {
+    width: 30px;
+    height: 30px;
+}
+
+.recommendation-card h3 {
+    margin: 0;
+    color: var(--forest);
+}
+
+.recommendation-card p {
+    margin: 0;
+}
+
+.recommendation-score {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.recommendation-card .button {
+    margin-top: auto;
+    width: 100%;
+}
+
+@media (max-width: 760px) {
+    .recommendation-grid {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+}
+#grafo {
+    width: 100%;
+    overflow: auto;
+    padding: 20px 0;
+}
+
+#grafo svg {
+    width: 100%;
+    height: auto;
+    min-width: 750px;
+    display: block;
+}

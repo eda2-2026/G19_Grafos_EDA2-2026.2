@@ -1,0 +1,51 @@
+[
+    {
+        "loan_id": "e4166c34-d018-446b-8bb9-6e371c67d25d",
+        "user_email": "ana@example.com",
+        "book_id": "dd2c37dc-28b6-43c3-9468-ca10050aabf5",
+        "loan_date": "2026-12-07 12:55:06",
+        "return_date": "2026-12-07"
+    },
+    {
+        "loan_id": "a522f3f6-b430-4d0c-97d6-753f1b9228df",
+        "user_email": "ana@example.com",
+        "book_id": "0a530647-3fe4-4137-8b09-2ba9e1ed83d6",
+        "loan_date": "2026-12-07 12:55:21",
+        "return_date": "2026-12-07"
+    },
+    {
+        "loan_id": "e8b0cdf2-8574-49d4-9e48-af8430068c91",
+        "user_email": "bruno@example.com",
+        "book_id": "0a530647-3fe4-4137-8b09-2ba9e1ed83d6",
+        "loan_date": "2026-12-07 12:57:42",
+        "return_date": "2026-12-07"
+    },
+    {
+        "loan_id": "3e2d7c53-e231-4bcb-8fc2-9f43e5aade3d",
+        "user_email": "bruno@example.com",
+        "book_id": "e3bac211-fff9-4831-a450-f23915f82297",
+        "loan_date": "2026-12-07 12:57:47",
+        "return_date": "2026-12-07"
+    },
+    {
+        "loan_id": "b441e80f-beae-4763-b675-9a662fb04ef4",
+        "user_email": "carlos@example.com",
+        "book_id": "0a530647-3fe4-4137-8b09-2ba9e1ed83d6",
+        "loan_date": "2026-12-07 12:58:41",
+        "return_date": "2026-12-07"
+    },
+    {
+        "loan_id": "eb8a5655-c9b8-4b3f-bffd-c9a9acb5b3af",
+        "user_email": "carlos@example.com",
+        "book_id": "e3bac211-fff9-4831-a450-f23915f82297",
+        "loan_date": "2026-12-07 12:58:50",
+        "return_date": "2026-12-07"
+    },
+    {
+        "loan_id": "c438d532-8870-4421-b6b5-c54c2cf223d9",
+        "user_email": "carlos@example.com",
+        "book_id": "c16b8945-0716-4f2e-8d5d-b194da8e1d1b",
+        "loan_date": "2026-12-07 12:58:57",
+        "return_date": "2026-12-07"
+    }
+]

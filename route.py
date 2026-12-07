@@ -274,6 +274,7 @@ def get_messages():
             return json.dumps(messages)
     except (FileNotFoundError, json.JSONDecodeError):
         return json.dumps([])  # Retorna uma lista vazia se o arquivo não existir ou estiver vazio
+    
 #-----------------------------------------------------------------------------
 
 
