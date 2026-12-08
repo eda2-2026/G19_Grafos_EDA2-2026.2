@@ -20,7 +20,7 @@
     <a class="brand" href="/gerenciamento"><img src="/static/img/estante.svg" width="38" height="38" alt=""><span>Estante<small>SUA BIBLIOTECA DIGITAL</small></span></a>
     <span class="nav-caption">BIBLIOTECA</span>
     <nav aria-label="Navegação principal">
-    % for key, href, label, icon in [('painel', '/gerenciamento', 'Visão geral', 'grid'), ('livros', '/ver_livros', 'Acervo de livros', 'book'), ('usuarios', '/ver_usuarios', 'Leitores', 'users'), ('emprestimos', '/ver_emprestimos', 'Empréstimos', 'swap'), ('devolucoes', '/historico_devolucoes', 'Devoluções', 'history')]:
+    % for key, href, label, icon in [('painel', '/gerenciamento', 'Visão geral', 'grid'), ('livros', '/ver_livros', 'Acervo de livros', 'book'), ('recomendacoes', '/recomendacoes', 'Recomendações', 'book'), ('usuarios', '/ver_usuarios', 'Leitores', 'users'), ('emprestimos', '/ver_emprestimos', 'Empréstimos', 'swap'), ('devolucoes', '/historico_devolucoes', 'Devoluções', 'history')]:
         <a href="{{href}}" class="nav-link {{'active' if active == key else ''}}" {{! 'aria-current="page"' if active == key else ''}}><svg aria-hidden="true"><use href="/static/img/icons.svg#{{icon}}"></use></svg>{{label}}</a>
     % end
     </nav>

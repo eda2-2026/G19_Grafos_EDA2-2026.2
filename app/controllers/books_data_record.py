@@ -137,3 +137,6 @@ class BookDataRecord:
     def listar_historico_devolucoes(self):
         return [loan for loan in self.__loans if loan.get("return_date") is not None]
 
+    def listar_todos_emprestimos(self):
+        """Retorna empréstimos ativos e devolvidos."""
+        return [emprestimo.copy() for emprestimo in self.__loans]

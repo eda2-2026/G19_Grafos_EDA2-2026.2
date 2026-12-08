@@ -168,3 +168,73 @@ class RecomendacaoService:
         )
 
         return populares[:limite]
+
+    def exportar_grafo(self, email):
+        """Exporta o subgrafo alcançado pela BFS (até profundidade 3)
+        em um formato simples para a visualização em SVG."""
+
+        origem = ("usuario", email)
+
+        distancias = bfs(
+            self.grafo,
+            origem,
+            profundidade_maxima=3
+        )
+
+        vertices = []
+        arestas = []
+
+        # Ordena os vértices para que identificadores e rótulos
+        # sejam estáveis entre requisições.
+        ordenados = sorted(distancias)
+
+        identificadores = {
+            vertice: f"v{indice}"
+            for indice, vertice in enumerate(ordenados)
+        }
+
+        contador_usuarios = 0
+
+        for vertice in ordenados:
+
+            distancia = distancias[vertice]
+            tipo, identificador = vertice
+
+            if tipo == "usuario":
+
+                # Outros leitores são anonimizados.
+                if vertice == origem:
+                    rotulo = "Você"
+                else:
+                    contador_usuarios += 1
+                    rotulo = f"Leitor {contador_usuarios}"
+
+            else:
+                rotulo = self.livros[identificador]["title"]
+
+            vertices.append({
+                "id": identificadores[vertice],
+                "label": rotulo,
+                "tipo": tipo,
+                "nivel": distancia
+            })
+
+            # Cada aresta é exportada apenas uma vez,
+            # partindo dos vértices do tipo usuário.
+            if tipo == "usuario":
+
+                for vizinho in sorted(
+                    self.grafo.obter_vizinhos(vertice)
+                ):
+
+                    if vizinho in distancias:
+
+                        arestas.append({
+                            "origem": identificadores[vertice],
+                            "destino": identificadores[vizinho]
+                        })
+
+        return {
+            "vertices": vertices,
+            "arestas": arestas
+        }

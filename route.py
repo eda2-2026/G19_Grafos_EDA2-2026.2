@@ -275,6 +275,51 @@ def get_messages():
     except (FileNotFoundError, json.JSONDecodeError):
         return json.dumps([])  # Retorna uma lista vazia se o arquivo não existir ou estiver vazio
     
+@app.route('/recomendacoes', method='GET')
+def recomendacoes():
+    session_id = ctl.get_session_id()
+
+    if not session_id or not ctl.validate_session(session_id):
+        redirect('/portal')
+
+    user = ctl.get_current_user(session_id)
+    if not user:
+        redirect('/portal')
+
+    # O grafo é montado uma única vez e reaproveitado nas estatísticas.
+    service = ctl.get_recomendacao_service()
+
+    return template(
+        'app/views/html/recomendacoes',
+        user=user,
+        recomendacoes=service.recomendar(user.email),
+        estatisticas=ctl.get_estatisticas_grafo(service)
+    )
+
+
+@app.route('/api/grafo', method='GET')
+def api_grafo():
+    response.content_type = 'application/json'
+    response.set_header('Cache-Control', 'no-store')
+
+    session_id = ctl.get_session_id()
+
+    if not session_id or not ctl.validate_session(session_id):
+        response.status = 401
+        return json.dumps({"erro": "Usuário não autenticado."})
+
+    user = ctl.get_current_user(session_id)
+    if not user:
+        response.status = 401
+        return json.dumps({"erro": "Sessão inválida."})
+
+    service = ctl.get_recomendacao_service()
+
+    return json.dumps(
+        service.exportar_grafo(user.email),
+        ensure_ascii=False
+    )
+
 #-----------------------------------------------------------------------------
 
 

@@ -1,6 +1,8 @@
 from bottle import template, redirect, request
 from app.controllers.data_record import DataRecord
 from app.controllers.books_data_record import BookDataRecord
+from app.services.recomendacao_service import RecomendacaoService
+
 class Application:
 
     def __init__(self):
@@ -113,4 +115,23 @@ class Application:
         """Exclui a conta do usuário autenticado."""
         return self.__model.delete_user(session_id)
 
+    def get_recomendacao_service(self):
+        """Monta o grafo bipartido usuários-livros a partir dos dados atuais."""
+        usuarios = self.get_users()
+        livros = self.get_books()
+        emprestimos = self.__book_model.listar_todos_emprestimos()
+        return RecomendacaoService(usuarios, livros, emprestimos)
 
+    def get_recomendacoes(self, email):
+        service = self.get_recomendacao_service()
+        return service.recomendar(email)
+
+    def get_estatisticas_grafo(self, service=None):
+        service = service or self.get_recomendacao_service()
+        grafo = service.grafo
+        return {
+            "usuarios": len(service.usuarios),
+            "livros": len(service.livros),
+            "vertices": grafo.quantidade_vertices(),
+            "arestas": grafo.quantidade_arestas()
+        }

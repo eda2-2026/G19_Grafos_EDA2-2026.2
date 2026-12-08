@@ -98,3 +98,20 @@
     min-width: 750px;
     display: block;
 }
+
+/* ==================================
+   VISUALIZAÇÃO DO GRAFO
+================================== */
+
+.graph-container {
+    padding: 26px;
+    overflow-x: auto;
+    color: var(--muted);
+}
+
+/* Sobrescreve a regra global de svg (22px) usada nos ícones. */
+.graph-container svg {
+    width: 100%;
+    min-width: 720px;
+    height: auto;
+}
