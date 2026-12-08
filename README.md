@@ -12,10 +12,10 @@ Aplicação web em Python para cadastrar usuários e livros, controlar emprésti
 
 Produzimos um vídeo demonstrativo detalhando o funcionamento prático da aplicação dos grafos sobre o gerenciador de livros...
 
-▶️ **[Clique aqui para assistir diretamente no YouTube](link_aqui)**
+▶️ **[Clique aqui para assistir diretamente no YouTube](https://www.youtube.com/watch?v=yejKUE6t_14)**
 
 > 💡 *Nota: Caso o player acima não carregue ou o link não funcione, você também pode copiar e colar a seguinte URL no seu navegador:*  
-> `link_aqui`
+> `https://www.youtube.com/watch?v=yejKUE6t_14`
 
 ## 🧠 Funcionamento do Grafo no Gerenciador de Livros
 Com base no cenário (**imagem 1**), temos um grafo bipartido composto por quatro usuários, quatro livros e sete arestas. Podemos representá-lo visualmente e demonstrar como a BFS gera as recomendações para Ana.
